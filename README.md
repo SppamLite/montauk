@@ -1,10 +1,17 @@
 # Montauk
 
-Montauk is a personal engineering handbook built with [Astro Starlight](https://starlight.astro.build/). It covers Linux server setup, local development, deployment, and recovery.
+[Read the handbook](https://sppamlite.github.io/montauk/) for step-by-step guides to Linux server setup, local development, deployment, and recovery.
+
+| Task | Guide |
+| --- | --- |
+| Set up a server | [Install Debian, Cockpit, and Podman](https://sppamlite.github.io/montauk/server/setup/) |
+| Prepare a workstation | [Manage secrets with Fort](https://sppamlite.github.io/montauk/workstation/secrets/) |
+| Deploy a new app or update one | [Deploy with Fort](https://sppamlite.github.io/montauk/deploy/app/) |
+| Reinstall the operating system | [Before a disk wipe](https://sppamlite.github.io/montauk/recovery/checklist/) |
 
 ## Run locally
 
-Use Node.js 26 and npm. From the repository root, run:
+Montauk uses [Astro Starlight](https://starlight.astro.build/), Node.js 26, and npm. From the repository root, run:
 
 ```sh
 npm ci
@@ -15,21 +22,24 @@ Open the address that Astro prints. To stop the server, run `npm run astro -- de
 
 ## Write a guide
 
-1. Add a Markdown file under `src/content/docs/`. Use `title` and `description` in the frontmatter.
-2. Add the page to the sidebar in `astro.config.mjs`.
-3. Link to other guides with relative URLs and a trailing slash. For example, use `../backup/` between sibling guides.
-4. Run `npm run build`. Review the generated page and search results with `npm run preview`.
+1. Add a Markdown file under `src/content/docs/`. Set `title` and `description` at the top of the file.
+2. Add the page to the sidebar in [astro.config.mjs](astro.config.mjs).
+3. Use relative links with a trailing slash between guides. For example, use `../backup/` for a sibling page.
+4. Run `npm run build` before you publish.
 
-Use plain English and one task per page. Name the machine before each command. Give the expected result and explain when to stop. Keep private addresses, credentials, and app-specific instructions out of Montauk.
+Use plain English and one task per page. Name the machine before each command. Give the expected result and explain when to stop.
 
-## Build for a public host
+Keep private addresses and credentials out of this public repository. Keep app-specific paths, ports, and secret names in the app README. From other repositories, link to the published guide rather than the Markdown file.
 
-Set `SITE_URL` to the final public address at build time. Include the repository path for a project site. For example:
+## Publish a change
+
+Each push to the default branch starts [Publish Montauk](https://github.com/SppamLite/montauk/actions/workflows/pages.yml). The [workflow](.github/workflows/pages.yml) builds the site and search index, then publishes `dist/` to GitHub Pages. After deployment, open the changed guide on the live site.
+
+To preview the site under the same `/montauk/` path, run:
 
 ```sh
-SITE_URL=https://example.org/montauk/ npm run build
+SITE_URL=https://sppamlite.github.io/montauk/ npm run build
+SITE_URL=https://sppamlite.github.io/montauk/ npm run preview
 ```
 
-Publish the contents of `dist/` on a static host. For a site at the domain root, use `SITE_URL=https://example.org/` instead. Without `SITE_URL`, Astro builds for `/` and skips the sitemap.
-
-Keep the site available independently of the server that these guides help you restore.
+Open `/montauk/` at the local address that Astro prints. Without `SITE_URL`, Astro builds for `/` and skips the sitemap.
