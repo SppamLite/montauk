@@ -1,0 +1,43 @@
+:root {
+	--sl-color-accent-low: #532a2c;
+	--sl-color-accent: #f38270;
+	--sl-color-accent-high: #ffc4b6;
+	--sl-color-bg: #0d1c2b;
+	--sl-color-bg-nav: #11263b;
+	--sl-color-bg-sidebar: #102234;
+	--sl-color-text-accent: #ffab9a;
+	--sl-color-text-invert: #0d1c2b;
+	--sl-color-white: #f8f6ee;
+	--sl-content-width: 44rem;
+	--sl-line-height: 1.7;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #fbe6df;
+	--sl-color-accent: #ac382a;
+	--sl-color-accent-high: #7b2e24;
+	--sl-color-bg: #fffefa;
+	--sl-color-bg-nav: #faf9f4;
+	--sl-color-bg-sidebar: #faf9f4;
+	--sl-color-text-accent: #a43123;
+	--sl-color-text-invert: #fffefa;
+	--sl-color-white: #112d46;
+}
+
+.site-title {
+	color: var(--sl-color-white);
+	letter-spacing: -0.025em;
+}
+
+.site-title::before {
+	content: '';
+	width: 1.65em;
+	height: 1.65em;
+	background: url('/favicon.svg') center / contain no-repeat;
+}
+
+h1, h2, h3 { text-wrap: balance; }
+.sl-markdown-content a { text-underline-offset: 0.18em; }
+.sl-markdown-content li + li { margin-top: 0.55em; }
+.sl-markdown-content :is(td, th) { font-variant-numeric: tabular-nums; }
+::selection { color: var(--sl-color-white); background: var(--sl-color-accent-low); }

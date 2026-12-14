@@ -1,49 +1,35 @@
-# Starlight Starter Kit: Basics
+# Montauk
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Montauk is a personal engineering handbook built with [Astro Starlight](https://starlight.astro.build/). It covers Linux server setup, local development, deployment, and recovery.
 
-```
-npm create astro@latest -- --template starlight
-```
+## Run locally
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Use Node.js 26 and npm. From the repository root, run:
 
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```sh
+npm ci
+npm run dev -- --background
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+Open the address that Astro prints. To stop the server, run `npm run astro -- dev stop`.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+## Write a guide
 
-Static assets, like favicons, can be placed in the `public/` directory.
+1. Add a Markdown file under `src/content/docs/`. Use `title` and `description` in the frontmatter.
+2. Add the page to the sidebar in `astro.config.mjs`.
+3. Link to other guides with relative URLs and a trailing slash. For example, use `../backup/` between sibling guides.
+4. Run `npm run build`. Review the generated page and search results with `npm run preview`.
 
-## 🧞 Commands
+Use plain English and one task per page. Name the machine before each command. Give the expected result and explain when to stop. Keep private addresses, credentials, and app-specific instructions out of Montauk.
 
-All commands are run from the root of the project, from a terminal:
+## Build for a public host
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Set `SITE_URL` to the final public address at build time. Include the repository path for a project site. For example:
 
-## 👀 Want to learn more?
+```sh
+SITE_URL=https://example.org/montauk/ npm run build
+```
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Publish the contents of `dist/` on a static host. For a site at the domain root, use `SITE_URL=https://example.org/` instead. Without `SITE_URL`, Astro builds for `/` and skips the sitemap.
+
+Keep the site available independently of the server that these guides help you restore.
